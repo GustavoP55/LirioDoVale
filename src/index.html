@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lírio do Vale Floricultura — Presentes que emocionam | Jaraguá, São Paulo</title>
+  <meta name="description" content="Flores, buquês, arranjos, cestas, pelúcias, canecas, plantas e suculentas. Lírio do Vale Floricultura, Estrada de Taipas, 2927 – Jaraguá, São Paulo. Compre pelo WhatsApp.">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- LOGO (recriado em SVG) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="lg-top" d="M28 100 A72 72 0 0 1 172 100"/>
+      <path id="lg-bot" d="M20 100 A80 80 0 0 0 180 100"/>
+      <symbol id="logo" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="100" fill="#2ecc4a"/>
+        <text text-anchor="middle" font-family="DM Sans,sans-serif" font-size="15" font-weight="500" letter-spacing="3.5" fill="#14211a">
+          <textPath href="#lg-top" startOffset="50%">FLORICULTURA</textPath>
+        </text>
+        <g transform="translate(100 66)" stroke="#a83a0c" stroke-width=".8">
+          <path d="M0 0 C-6 -8 -5 -18 0 -26 C5 -18 6 -8 0 0Z" fill="#f28a1e"/>
+          <path d="M0 0 C-6 -8 -5 -18 0 -26 C5 -18 6 -8 0 0Z" fill="#f7a23a" transform="rotate(60)"/>
+          <path d="M0 0 C-6 -8 -5 -18 0 -26 C5 -18 6 -8 0 0Z" fill="#f28a1e" transform="rotate(120)"/>
+          <path d="M0 0 C-6 -8 -5 -18 0 -26 C5 -18 6 -8 0 0Z" fill="#f7a23a" transform="rotate(180)"/>
+          <path d="M0 0 C-6 -8 -5 -18 0 -26 C5 -18 6 -8 0 0Z" fill="#f28a1e" transform="rotate(240)"/>
+          <path d="M0 0 C-6 -8 -5 -18 0 -26 C5 -18 6 -8 0 0Z" fill="#f7a23a" transform="rotate(300)"/>
+          <circle r="3.4" fill="#b5260f" stroke="none"/>
+        </g>
+        <text x="100" y="121" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="34" fill="#d6202a">LÍRIO</text>
+        <text x="100" y="142" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="17" letter-spacing="1.5" fill="#14211a">DO VALE</text>
+        <text text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="500" letter-spacing="1.6" fill="#14211a">
+          <textPath href="#lg-bot" startOffset="50%">PRESENTES QUE EMOCIONAM</textPath>
+        </text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="progress"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="petals" aria-hidden="true"></div>
+
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <a href="#topo" class="logo" aria-label="Lírio do Vale Floricultura">
+      <svg class="logo__mark" viewBox="0 0 200 200" aria-hidden="true"><use href="#logo" width="200" height="200"/></svg>
+      <span>Lírio <em>do Vale</em></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#sobre">A loja</a>
+      <a href="#catalogo">Produtos</a>
+      <a href="#ocasioes">Ocasiões</a>
+      <a href="#como">Como comprar</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn--small magnetic" data-wa href="#"><span>Pedir no WhatsApp</span></a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="topo">
+      <div class="hero__text">
+        <p class="eyebrow reveal">Floricultura · Estrada de Taipas, Jaraguá</p>
+        <h1>
+          <span class="line"><span>Flores, mimos e</span></span>
+          <span class="line"><span>presentes que</span></span>
+          <span class="line"><span><em>emocionam.</em></span></span>
+        </h1>
+        <p class="hero__lead reveal" style="--d:.5s">
+          Buquês, arranjos, cestas, pelúcias, canecas, plantas e suculentas.
+          Escolha na loja ou compre pelo WhatsApp e receba em casa.
+        </p>
+        <div class="hero__cta reveal" style="--d:.65s">
+          <a class="btn magnetic" data-wa href="#"><span>Comprar pelo WhatsApp</span></a>
+          <a class="link-arrow" href="#catalogo">Ver produtos <i>→</i></a>
+        </div>
+        <ul class="chips reveal" style="--d:.8s">
+          <li class="chip chip--star">★ 4,3 no Google · 87 avaliações</li>
+          <li class="chip">Compras na loja</li>
+          <li class="chip">Retirada na loja</li>
+          <li class="chip">Entrega</li>
+        </ul>
+      </div>
+      <div class="hero__art" data-speed="-0.06">
+        <div class="sun"></div>
+        <svg id="bouquet" viewBox="0 0 500 620" role="img" aria-label="Ilustração de um buquê de flores" data-play="now"></svg>
+        <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#logo" width="200" height="200"/></svg></div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span>role</div>
+    </section>
+
+    <!-- FAIXA -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Buquês</span><span>✦</span><span>Arranjos</span><span>✦</span><span>Cestas</span><span>✦</span>
+        <span>Pelúcias</span><span>✦</span><span>Canecas</span><span>✦</span><span>Suculentas</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+      <div class="about__visual reveal">
+        <div class="arch">
+          <!-- Para usar foto real da loja: apague o <svg> e coloque <img src="foto.jpg" alt="Fachada da Lírio do Vale"> -->
+          <svg id="aboutArt" viewBox="0 0 400 500" data-play></svg>
+        </div>
+        <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <circle cx="100" cy="100" r="100" fill="#c3d92e"/>
+          <text font-size="12" font-weight="700" letter-spacing="2.5" fill="#14211a">
+            <textPath href="#circ">PRESENTES QUE EMOCIONAM • TAIPAS • JARAGÁ • </textPath>
+          </text>
+          <circle cx="100" cy="100" r="15" fill="#d6202a"/>
+        </svg>
+      </div>
+      <div class="about__text">
+        <p class="eyebrow reveal">A loja</p>
+        <h2 class="reveal" style="--d:.1s">Uma floricultura de bairro <em>cheia de presentes</em>.</h2>
+        <p class="reveal" style="--d:.2s">
+          A Lírio do Vale fica na Estrada de Taipas, no Jaraguá, e reúne flores, arranjos e buquês,
+          plantas, vasos e suculentas, além de cestas, pelúcias, canecas e mimos para todo tipo de ocasião.
+        </p>
+        <p class="reveal" style="--d:.3s">
+          Em datas como Dia das Mães e Dia dos Namorados, a loja se enche de opções especiais.
+          Dá pra escolher pessoalmente, retirar na loja ou pedir pelo WhatsApp com entrega.
+        </p>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO (gerado pelo script.js) -->
+    <section class="catalog" id="catalogo">
+      <div class="section-head">
+        <p class="eyebrow reveal">Produtos</p>
+        <h2 class="reveal" style="--d:.1s">Tudo para <em>presentear</em> em um só lugar.</h2>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- OCASIÕES -->
+    <section class="occasions" id="ocasioes">
+      <div class="section-head">
+        <p class="eyebrow reveal">Ocasiões</p>
+        <h2 class="reveal" style="--d:.1s">Todo mundo tem <em>uma data</em>.</h2>
+      </div>
+      <ul class="occ">
+        <li class="reveal"><span class="occ__n">01</span><span class="occ__t">Dia dos Namorados</span><span class="occ__d">Rosas, ursinhos, chocolates e balões pra dizer “eu te amo”.</span></li>
+        <li class="reveal"><span class="occ__n">02</span><span class="occ__t">Dia das Mães</span><span class="occ__d">Buquês, arranjos e cestas pra quem sempre cuidou de você.</span></li>
+        <li class="reveal"><span class="occ__n">03</span><span class="occ__t">Aniversários</span><span class="occ__d">Flores, pelúcias e cestas pra alegrar a data.</span></li>
+        <li class="reveal"><span class="occ__n">04</span><span class="occ__t">Visitas &amp; nascimentos</span><span class="occ__d">Um mimo delicado para receber quem acabou de chegar.</span></li>
+        <li class="reveal"><span class="occ__n">05</span><span class="occ__t">Só porque sim</span><span class="occ__d">Uma flor ou uma caneca bonita já muda o dia de alguém.</span></li>
+        <li class="reveal"><span class="occ__n">06</span><span class="occ__t">Para a casa</span><span class="occ__d">Plantas, vasos e suculentas pra deixar o lar mais vivo.</span></li>
+      </ul>
+    </section>
+
+    <!-- COMO COMPRAR -->
+    <section class="steps" id="como">
+      <div class="section-head">
+        <p class="eyebrow reveal">Como comprar</p>
+        <h2 class="reveal" style="--d:.1s">Simples como <em>mandar um oi</em>.</h2>
+      </div>
+      <div class="steps__grid">
+        <article class="step reveal">
+          <span class="step__n">1</span>
+          <h3>Escolha</h3>
+          <p>Veja as novidades no Instagram ou passe na loja, na Estrada de Taipas, para escolher pessoalmente.</p>
+        </article>
+        <article class="step reveal" style="--d:.12s">
+          <span class="step__n">2</span>
+          <h3>Peça pelo WhatsApp</h3>
+          <p>Conte a ocasião e o que procura. A loja ajuda a montar o presente certo.</p>
+        </article>
+        <article class="step reveal" style="--d:.24s">
+          <span class="step__n">3</span>
+          <h3>Retire ou receba</h3>
+          <p>Retire na loja ou combine a entrega e receba o presente pronto.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact" id="contato">
+      <div class="contact__grid">
+        <div class="contact__info">
+          <p class="eyebrow reveal">Contato</p>
+          <h2 class="reveal" style="--d:.1s">Vamos <em>escolher</em> o presente?</h2>
+          <dl class="reveal" style="--d:.2s">
+            <dt>Onde</dt><dd data-fill="endereco">Estrada de Taipas, 2927 – Jaraguá, São Paulo – SP</dd>
+            <dt>Horário</dt><dd data-fill="horario">Veja no Google Maps</dd>
+            <dt>WhatsApp</dt><dd><a data-wa href="#" data-fill="whatsappTexto">(11) 95330-2626</a></dd>
+            <dt>Instagram</dt><dd><a data-insta href="#" target="_blank" rel="noopener">@liriodovalefloricultura</a></dd>
+          </dl>
+          <a class="link-arrow" id="mapLink" href="#" target="_blank" rel="noopener">Abrir no Google Maps <i>→</i></a>
+        </div>
+
+        <div class="cta-card reveal" style="--d:.15s">
+          <p class="cta-card__big">Chama no <em>WhatsApp</em></p>
+          <p>Conte o que procura e a loja ajuda você a escolher. Retire na loja ou receba em casa.</p>
+          <a class="btn magnetic" data-wa href="#"><span>Abrir conversa</span></a>
+          <span class="cta-card__num" data-fill="whatsappTexto">(11) 95330-2626</span>
+        </div>
+      </div>
+
+      <div class="map reveal">
+        <iframe id="map" title="Localização da Lírio do Vale Floricultura" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__row">
+      <p>© <span id="year"></span> Lírio do Vale Floricultura · Estrada de Taipas, 2927 · Jaraguá · São Paulo – SP · 02991-000</p>
+      <a data-insta href="#" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="footer__word" aria-hidden="true">Lírio do Vale</div>
+  </footer>
+
+  <a class="wa-float" data-wa href="#" aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.4A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.3-2 1.35-.5.05-1.15.07-1.85-.12-.43-.13-.98-.32-1.68-.62-2.96-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.45c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.52.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5l-.45.52c-.15.15-.3.32-.13.62.18.3.78 1.28 1.68 2.07 1.15 1.02 2.12 1.34 2.42 1.5.3.15.48.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.82 2.02.97.3.15.5.22.57.35.08.12.08.72-.17 1.4Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
