@@ -194,17 +194,22 @@ dd a{border-bottom:1px solid currentColor}
   .steps__grid{grid-template-columns:1fr}
   .occ li{grid-template-columns:2.5rem 1fr}
   .occ__d{grid-column:2}
-  .burger{display:block}
+
+  /* cabeçalho mobile: só o texto "Lírio do Vale" + menu */
+  .logo__mark{display:none}
   .header .btn{display:none}
-  .nav{position:fixed;inset:0;background:var(--paper);flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;font:500 2.4rem var(--serif);transform:translateY(-100%);transition:transform .6s var(--ease);z-index:155}
-  .nav.open{transform:none}
+  .burger{display:block}
+  .header,.header.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}
+
+  /* menu em tela cheia */
+  .nav{position:fixed;inset:0;height:100dvh;background:var(--paper);flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;font:500 2.2rem var(--serif);transform:translateY(-100%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s;z-index:155}
+  .nav.open{transform:none;visibility:visible;transition:transform .6s var(--ease),visibility 0s}
 }
 @media (max-width:560px){
   .cards{grid-template-columns:1fr}
   .card:nth-child(even){margin-top:0}
   .badge{width:110px;right:-10px}
   dl{grid-template-columns:1fr}
-  .logo span{display:none}
   .wa-float span{display:none}
   .wa-float{padding:.95rem}
 }

@@ -6,7 +6,7 @@
     whatsapp: '5511953302626',
     whatsappTexto: '(11) 95330-2626',
     endereco: 'Estrada de Taipas, 2927 – Jaraguá, São Paulo – SP · CEP 02991-000',
-    horario: 'Abre às 9h · confirme os dias e o fechamento (complete aqui)',
+    horario: 'Das 9h às 19h',
     instagram: 'https://www.instagram.com/liriodovalefloricultura/',
     lat: -23.4347614,
     lng: -46.7284529
