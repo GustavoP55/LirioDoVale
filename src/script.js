@@ -8,25 +8,26 @@
     endereco: 'Estrada de Taipas, 2927 – Jaraguá, São Paulo – SP · CEP 02991-000',
     horario: 'Das 9h às 19h',
     instagram: 'https://www.instagram.com/liriodovalefloricultura/',
+    fotoFachada: 'img/fachada.jpg',
     lat: -23.4347614,
     lng: -46.7284529
   };
 
-  // Catálogo (t = tipo de ilustração: flower, bear, mug, basket, succulent)
+  // Catálogo (img = foto opcional; t = ilustração usada se a foto não existir)
   const PRODUTOS = [
-    { nome: 'Buquês', t: 'flower', bg: '#ffd3d3',
+    { nome: 'Buquês', img: 'img/buques.jpg', t: 'flower', bg: '#ffd3d3',
       desc: 'Rosas vermelhas e brancas, tulipas, girassóis e flores do campo, em papel kraft ou celofane.',
       f: { n: 10, len: 70, wid: 24, c1: '#d6202a', c2: '#ef5a5f', core: '#8f1217' } },
-    { nome: 'Arranjos', t: 'flower', bg: '#fbe9a0',
+    { nome: 'Arranjos', img: 'img/arranjos.jpg', t: 'flower', bg: '#fbe9a0',
       desc: 'Arranjos de flores para decorar mesas e salas ou presentear em qualquer dia.',
       f: { n: 16, len: 66, wid: 11, c1: '#f5b81c', c2: '#f9d54a', core: '#5a3a1a', cr: .3 } },
-    { nome: 'Cestas e mimos', t: 'basket', bg: '#ffd9b0',
+    { nome: 'Cestas e mimos', img: 'img/cestas.jpg', t: 'basket', bg: '#ffd9b0',
       desc: 'Cestas, caixas de coração, chocolates e balões: presentes prontos pra emocionar.' },
-    { nome: 'Pelúcias e balões', t: 'bear', bg: '#ffd0dc',
+    { nome: 'Pelúcias e balões', img: 'img/pelucias.jpg', t: 'bear', bg: '#ffd0dc',
       desc: 'Ursinhos e pelúcias pra combinar com as flores, ou pra presentear sozinhos.' },
-    { nome: 'Canecas', t: 'mug', bg: '#dcec9c',
+    { nome: 'Canecas', img: 'img/canecas.jpg', t: 'mug', bg: '#dcec9c',
       desc: 'Uma parede inteira de canecas em vários modelos pra escolher.' },
-    { nome: 'Plantas e suculentas', t: 'succulent', bg: '#bfe8c6',
+    { nome: 'Plantas e suculentas', img: 'img/plantas.jpg', t: 'succulent', bg: '#bfe8c6',
       desc: 'Plantas, vasos e suculentas pra deixar a casa mais viva.' }
   ];
   /* ==================================== */
@@ -104,6 +105,14 @@
   };
   const artOf = p => ART[p.t] ? ART[p.t]() : flower(p.f);
 
+  /* ---------- só troca pela foto se o arquivo existir ---------- */
+  function tryPhoto(src, onOk) {
+    if (!src) return;
+    const im = new Image();
+    im.onload = () => onOk(im);
+    im.src = src;
+  }
+
   /* ---------- buquê animado ---------- */
   function buildBouquet(svg, heads, base, withPaper) {
     let stems = '', leaves = '', blooms = '';
@@ -136,23 +145,39 @@
   ], { x: 250, y: 560 }, true);
   hero.classList.add('play');
 
-  buildBouquet($('#aboutArt'), [
+  const aboutArt = $('#aboutArt');
+  buildBouquet(aboutArt, [
     { ...RED, x: 200, y: 150, len: 70, wid: 24, d: .3 },
     { ...WHITE, x: 110, y: 240, len: 56, wid: 20, d: .5 },
     { ...LILY, x: 290, y: 250, len: 62, wid: 14, d: .7 },
     { kind: 'baby', x: 200, y: 330, d: .9 }
   ], { x: 200, y: 520 }, false);
 
+  // foto da fachada (substitui a ilustração se o arquivo existir)
+  tryPhoto(CONFIG.fotoFachada, im => {
+    im.alt = 'Fachada da Lírio do Vale Floricultura, na Estrada de Taipas';
+    im.loading = 'lazy';
+    aboutArt.replaceWith(im);
+  });
+
   /* ---------- catálogo ---------- */
   $('#cards').innerHTML = PRODUTOS.map((p, i) => `
     <article class="card reveal" style="--bg:${p.bg};--d:${(i % 3) * .1}s">
-      <div class="card__art"><svg viewBox="-100 -100 200 200" aria-hidden="true">${artOf(p)}</svg></div>
+      <div class="card__art" data-photo="${p.img || ''}" data-alt="${p.nome}"><svg viewBox="-100 -100 200 200" aria-hidden="true">${artOf(p)}</svg></div>
       <div class="card__body">
         <h3>${p.nome}</h3>
         <p>${p.desc}</p>
         <a class="link-arrow" target="_blank" rel="noopener" href="${waLink('Olá! Gostaria de saber mais sobre: ' + p.nome + '.')}">Pedir este <i>→</i></a>
       </div>
     </article>`).join('');
+
+  $$('.card__art').forEach(box => {
+    tryPhoto(box.dataset.photo, im => {
+      im.alt = box.dataset.alt;
+      im.loading = 'lazy';
+      box.replaceChildren(im);
+    });
+  });
 
   /* ---------- faixa infinita ---------- */
   const track = $('.marquee__track');
